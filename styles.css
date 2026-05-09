@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Poppins",sans-serif;
+    background:#000;
+    color:#fff;
+}
+
+a{
+    text-decoration:none;
+    color:#fff;
+}
+
+.wrapper{
+    background:linear-gradient(157deg,#000 0%,#4a2800 100%);
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    width:100%;
+    padding:30px 60px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,0.85);
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        90deg,
+        rgba(74,40,0,0.95) 0%,
+        rgba(0,0,0,0.95) 50%,
+        rgba(74,40,0,0.95) 100%
+    );
+
+    z-index:-1;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#E87D0E;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px 0;
+}
+
+.hero--info{
+    max-width:500px;
+}
+
+.hero--info h2{
+    color:#E87D0E;
+    margin-bottom:10px;
+}
+
+.hero--info h1{
+    font-size:55px;
+    line-height:1.1;
+}
+
+.hero--info p{
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 30px;
+    background:#E87D0E;
+    border-radius:40px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.nominees-title h3{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.controls{
+    display:flex;
+    gap:20px;
+    padding-bottom:50px;
+}
+
+.controls input,
+.controls select{
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    width:220px;
+
+    background:#4a2800;
+    color:#fff;
+
+    font-family:"Poppins",sans-serif;
+    outline:none;
+}
+
+.catalog{
+    padding-bottom:80px;
+}
+
+.catalog-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:18px;
+    overflow:hidden;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(232,125,14,0.4);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px 10px 10px;
+}
+
+.rating{
+    display:block;
+    padding-bottom:20px;
+    color:#E87D0E;
+    font-size:18px;
+    font-weight:600;
+}
+
+.favorite,
+.favorite1,
+.stills{
+    padding:80px 0;
+}
+
+.favorite h1{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.favorite h2,
+.favorite1 h2{
+    padding:20px 50px 10px;
+    font-size:32px;
+}
+
+.favorite p,
+.favorite1 p{
+    padding:0 50px;
+    max-width:850px;
+    line-height:1.9;
+}
+
+.img1{
+    padding:30px 50px;
+}
+
+.img1 img{
+    width:100%;
+    border-radius:20px;
+}
+
+.stills h2{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+.stills .block1{
+    padding:0 50px;
+}
+
+.stills .block1 img{
+    width:100%;
+    border-radius:20px;
+}
+
+.btn1{
+    display:block;
+    margin:40px auto 0;
+
+    background:#E87D0E;
+    border:none;
+    border-radius:40px;
+
+    padding:15px 35px;
+
+    transition:0.3s;
+}
+
+.btn1:hover{
+    transform:scale(1.05);
+}
+
+@media(max-width:992px){
+
+    .catalog-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero img{
+        width:80%;
+        margin-top:40px;
+    }
+}
+
+@media(max-width:600px){
+
+    header{
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .catalog-grid{
+        grid-template-columns:1fr;
+    }
+
+    .controls{
+        flex-direction:column;
+    }
+
+    .controls input,
+    .controls select{
+        width:100%;
+    }
+
+    .hero--info h1{
+        font-size:38px;
+    }
+
+    .favorite h1,
+    .stills h2{
+        font-size:32px;
+    }
+
+    .favorite h2,
+    .favorite1 h2,
+    .favorite p,
+    .favorite1 p,
+    .img1,
+    .stills .block1{
+        padding-left:20px;
+        padding-right:20px;
+    }
+}
